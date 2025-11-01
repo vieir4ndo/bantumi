@@ -8,6 +8,8 @@ roomCommonVersion = "2.8.2"
 roomCompilerVersion = "2.8.2"
 roomRuntimeVersion = "2.8.2"
 preferenceVersion = "1.2.1"
+activityVersion = "1.11.0"
+recyclerviewVersion = "1.4.0"
 
 [libraries]
 appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appCompatVersion" }
@@ -20,6 +22,8 @@ androidx-room-common = { group = "androidx.room", name = "room-common", version.
 androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "roomCompilerVersion" }
 androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "roomRuntimeVersion" }
 androidx-preference = { group = "androidx.preference", name = "preference", version.ref = "preferenceVersion" }
+androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "activityVersion" }
+androidx-recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version.ref = "recyclerviewVersion" }
 
 [plugins]
 android-application = { id = 'com.android.application', version.ref = 'agpVersion' }

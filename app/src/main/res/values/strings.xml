@@ -56,5 +56,6 @@
     <string name="txtNoStoredMatch">No hay ninguna partida guardada</string>
     <string name="textMatchRecovered">Partida recuperada con succeso!</string>
     <string name="txtWouldLikeToRecoverMatch">¿Desea recuperarla? Se perderá la partida actual si no la ha guardado.</string>
+    <string name="txtBestResults">Mejores Resultados</string>
 
 </resources>

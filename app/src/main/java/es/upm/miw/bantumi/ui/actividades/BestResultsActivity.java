@@ -1,0 +1,60 @@
+package es.upm.miw.bantumi.ui.actividades;
+
+import android.os.Bundle;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.Observer;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import es.upm.miw.bantumi.R;
+import es.upm.miw.bantumi.datos.Resultado;
+import es.upm.miw.bantumi.datos.ResultadoRepositorio;
+import es.upm.miw.bantumi.ui.adapters.BestResultsAdapter;
+
+public class BestResultsActivity extends AppCompatActivity {
+
+    private ResultadoRepositorio resultadoRepositorio;
+    private List<Resultado> mCachedResultados;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_best_results);
+
+        resultadoRepositorio = new ResultadoRepositorio(getApplication());
+
+        RecyclerView rv = findViewById(R.id.rvBestResults);
+        rv.setLayoutManager(new LinearLayoutManager(this));
+
+        resultadoRepositorio.getBestResults().observe(this, new Observer<List<Resultado>>() {
+            @Override
+            public void onChanged(List<Resultado> resultados) {
+                mCachedResultados = resultados;
+
+                List<String> items = new ArrayList<>();
+                if (resultados != null) {
+                    for (Resultado r : resultados) {
+                        items.add(r.toString());
+                    }
+                }
+
+                BestResultsAdapter adapter = new BestResultsAdapter(items);
+                rv.setAdapter(adapter);
+            }
+        });
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content), (v, insets) -> {
+            androidx.core.graphics.Insets systemBars = insets.getInsets(
+                    WindowInsetsCompat.Type.systemBars()
+                            | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+    }
+}

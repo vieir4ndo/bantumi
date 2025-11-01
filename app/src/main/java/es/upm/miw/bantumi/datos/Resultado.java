@@ -1,5 +1,6 @@
 package es.upm.miw.bantumi.datos;
 
+import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
@@ -52,5 +53,15 @@ public class Resultado {
 
     public int getPuntuacionJugador2() {
         return puntuacionJugador2;
+    }
+
+    @NonNull
+    @Override
+    public String toString() {
+        return "Nombre Jugador 1: " + nombreJugador1 + "\n" +
+                "Nombre Jugador 2: " + nombreJugador2 + "\n" +
+                "Fecha: " + getFechaAsDate().toString() + "\n" +
+                "Puntuación Jugador 1: " + puntuacionJugador1 + "\n" +
+                "Puntuación Jugador 2: " + puntuacionJugador2 + "\n";
     }
 }

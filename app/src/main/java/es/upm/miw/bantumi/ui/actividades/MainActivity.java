@@ -43,7 +43,6 @@ public class MainActivity extends AppCompatActivity {
     private JuegoRepositorio mRepository;
     private List<Juego> mCachedJuegos;
     private SharedPreferences sharedPrefs;
-
     private ResultadoRepositorio resultadoRepositorio;
 
     @Override
@@ -156,10 +155,12 @@ public class MainActivity extends AppCompatActivity {
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         Juego existingGame = null;
 
-        switch (item.getItemId()) {
+        switch (item.getItemId())
+        {
             case R.id.opcAjustes:
                 startActivity(new Intent(this, SettingsActivity.class));
                 return true;
+
             case R.id.opcAcercaDe:
                 new AlertDialog.Builder(this)
                         .setTitle(R.string.aboutTitle)
@@ -168,7 +169,9 @@ public class MainActivity extends AppCompatActivity {
                         .show();
                 return true;
 
-            // @TODO!!! resto opciones
+            case R.id.opcMejoresResultados:
+                startActivity(new Intent(this, BestResultsActivity.class));
+                return true;
 
             case R.id.opcRecuperarPartida:
                 existingGame = (mCachedJuegos == null || mCachedJuegos.isEmpty()) ? null : mCachedJuegos.get(0);

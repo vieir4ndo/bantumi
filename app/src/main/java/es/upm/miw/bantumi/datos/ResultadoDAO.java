@@ -11,8 +11,11 @@ import java.util.List;
 
 @Dao
 public interface ResultadoDAO {
-    @Query("SELECT * FROM " + Resultado.TABLA)
-    LiveData<List<Resultado>> getAll();
+    @Query("SELECT * " +
+            "FROM " + Resultado.TABLA +
+            " ORDER BY MAX(puntuacionJugador1, puntuacionJugador2) DESC " +
+            "LIMIT 10")
+    LiveData<List<Resultado>> getBestResults();
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     long insert(Resultado resultado);

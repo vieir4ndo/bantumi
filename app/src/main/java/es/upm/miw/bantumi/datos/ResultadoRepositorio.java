@@ -17,10 +17,10 @@ public class ResultadoRepositorio {
     public ResultadoRepositorio(android.app.Application application) {
         ResultadoRoomDatabase db = ResultadoRoomDatabase.getDatabase(application);
         mResultadoDao = db.resultadoDAO();
-        mResultados = mResultadoDao.getAll();
+        mResultados = mResultadoDao.getBestResults();
     }
 
-    public LiveData<List<Resultado>> getAllResultados() {
+    public LiveData<List<Resultado>> getBestResults() {
         return mResultados;
     }
 
