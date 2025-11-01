@@ -216,4 +216,12 @@ public class JuegoBantumi {
     public void deserializa(String juegoSerializado) {
         // @TODO
     }
+
+    /**
+     * Reinicia el juego usando el número inicial de semillas almacenado.
+     * Reinicia al turno J1 por defecto.
+     */
+    public void reiniciar() {
+        inicializar(Turno.turnoJ1);
+    }
 }

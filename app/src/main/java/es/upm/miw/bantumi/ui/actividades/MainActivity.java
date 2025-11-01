@@ -1,6 +1,7 @@
 package es.upm.miw.bantumi.ui.actividades;
 
 import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Menu;
@@ -140,6 +141,25 @@ public class MainActivity extends AppCompatActivity {
                 return true;
 
             // @TODO!!! resto opciones
+
+            case R.id.opcReiniciarPartida:
+                new AlertDialog.Builder(this)
+                        .setTitle("Reiniciar Partida")
+                        .setMessage("¿Está seguro que desea reiniciar la partida? Se perderá el progreso actual si no lo has grabado.")
+                        .setPositiveButton(android.R.string.ok,
+                                new DialogInterface.OnClickListener() {
+                                    @Override
+                                    public void onClick(DialogInterface dialog, int which) {
+                                        juegoBantumi.reiniciar();
+                                        Snackbar.make(
+                                                findViewById(android.R.id.content),
+                                                getString(R.string.txtMatchRestarted),
+                                                Snackbar.LENGTH_LONG
+                                        ).show();
+                                    }
+                                })
+                        .show();
+                return true;
 
             default:
                 Snackbar.make(
