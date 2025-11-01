@@ -142,6 +142,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        Juego existingGame = null;
+
         switch (item.getItemId()) {
 //            case R.id.opcAjustes: // @todo Preferencias
 //                startActivity(new Intent(this, BantumiPrefs.class));
@@ -156,18 +158,43 @@ public class MainActivity extends AppCompatActivity {
 
             // @TODO!!! resto opciones
 
+            case R.id.opcRecuperarPartida:
+                existingGame = (mCachedJuegos == null || mCachedJuegos.isEmpty()) ? null : mCachedJuegos.get(0);
+
+                if (existingGame != null) {
+                    if (juegoBantumi.estaEnEstadoInicial()){
+                        applyStoredGame(existingGame);
+                    }
+                    else {
+                        Juego finalExistingGame = existingGame;
+                        new AlertDialog.Builder(this)
+                                .setTitle("Existe una partida almacenada")
+                                .setMessage("¿Desea recuperarla? Se perderá la partida actual si no la ha guardado.")
+                                .setPositiveButton(android.R.string.ok, (dialog, which) -> applyStoredGame(finalExistingGame))
+                                .show();
+                    }
+                } else {
+                    Snackbar.make(
+                            findViewById(android.R.id.content),
+                            getString(R.string.txtNoStoredMatch),
+                            Snackbar.LENGTH_LONG
+                    ).show();
+                }
+                return true;
+
             case R.id.opcGuardarPartida:
                 final String serializedGame = juegoBantumi.serializa();
 
-                Juego existingGame = (mCachedJuegos == null || mCachedJuegos.isEmpty()) ? null : mCachedJuegos.get(0);
+                existingGame = (mCachedJuegos == null || mCachedJuegos.isEmpty()) ? null : mCachedJuegos.get(0);
 
                 if (existingGame != null) {
+                    Juego finalExistingGame1 = existingGame;
                     new AlertDialog.Builder(MainActivity.this)
                             .setTitle(R.string.txtMatchAlreadyStored)
                             .setMessage(R.string.txtWouldYouLikeToOverride)
                             .setPositiveButton(android.R.string.ok,
                                     (dialog, which) -> {
-                                        mRepository.updateJuego(existingGame.getUid(), serializedGame);
+                                        mRepository.updateJuego(finalExistingGame1.getUid(), serializedGame);
                                         Snackbar.make(
                                                 findViewById(android.R.id.content),
                                                 getString(R.string.textMatchUpdated),
@@ -213,6 +240,20 @@ public class MainActivity extends AppCompatActivity {
         return true;
     }
 
+    private void applyStoredGame(Juego game) {
+        if (game == null) return;
+        String serial = game.getJuegoSerializado();
+        if (serial == null) {
+            Snackbar.make(findViewById(android.R.id.content),
+                    getString(R.string.txtNoStoredMatch),
+                    Snackbar.LENGTH_LONG).show();
+            return;
+        }
+        juegoBantumi.deserializa(serial);
+        Snackbar.make(findViewById(android.R.id.content),
+                getString(R.string.textMatchRecovered),
+                Snackbar.LENGTH_LONG).show();
+    }
     /**
      * Acción que se ejecuta al pulsar sobre cualquier hueco
      *

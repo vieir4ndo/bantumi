@@ -53,5 +53,7 @@
     <string name="textConfirmRestartMessage">¿Está seguro que desea reiniciar la partida? Se perderá el progreso actual si no lo has grabado.</string>
     <string name="txtMatchAlreadyStored">Ya existe una partida guardada</string>
     <string name="txtWouldYouLikeToOverride">¿Desea sobrescribirla?</string>
+    <string name="txtNoStoredMatch">No hay ninguna partida guardada</string>
+    <string name="textMatchRecovered">Partida recuperada con succeso!</string>
 
 </resources>

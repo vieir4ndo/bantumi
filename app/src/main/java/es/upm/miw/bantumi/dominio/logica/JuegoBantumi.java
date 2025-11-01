@@ -260,4 +260,19 @@ public class JuegoBantumi {
     public void reiniciar() {
         inicializar(Turno.turnoJ1);
     }
+
+    public boolean estaEnEstadoInicial(){
+        for (int i = 0; i < NUM_POSICIONES; i++) {
+            if (i == 6 || i == 13) {
+                if (getSemillas(i) != 0) {
+                    return false;
+                }
+            } else {
+                if (getSemillas(i) != numInicialSemillas) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
 }
