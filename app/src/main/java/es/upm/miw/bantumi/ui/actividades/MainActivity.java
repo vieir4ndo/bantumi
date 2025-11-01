@@ -168,8 +168,8 @@ public class MainActivity extends AppCompatActivity {
                     else {
                         Juego finalExistingGame = existingGame;
                         new AlertDialog.Builder(this)
-                                .setTitle("Existe una partida almacenada")
-                                .setMessage("¿Desea recuperarla? Se perderá la partida actual si no la ha guardado.")
+                                .setTitle(R.string.txtMatchAlreadyStored)
+                                .setMessage(R.string.txtWouldLikeToRecoverMatch)
                                 .setPositiveButton(android.R.string.ok, (dialog, which) -> applyStoredGame(finalExistingGame))
                                 .show();
                     }
