@@ -1,4 +1,5 @@
-<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android">
 
     <PreferenceCategory app:title="@string/prefTituloCategoria1">
 
@@ -13,6 +14,18 @@
             app:title="@string/prefTituloNombreJugador"
             app:defaultValue="@string/txtPlayer2"
             app:useSimpleSummaryProvider="true" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="Datos del juego">
+
+    <DropDownPreference
+        android:key="pref_player_starts"
+        android:title="Jugador que empieza"
+        android:entries="@array/pref_player_starts_entries"
+        android:entryValues="@array/pref_player_starts_entry_values"
+        android:defaultValue="1"
+        app:useSimpleSummaryProvider="true" />
 
     </PreferenceCategory>
 

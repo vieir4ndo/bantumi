@@ -44,6 +44,7 @@ public class MainActivity extends AppCompatActivity {
     private List<Juego> mCachedJuegos;
     private SharedPreferences sharedPrefs;
     private ResultadoRepositorio resultadoRepositorio;
+    private boolean player1FirsTurn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -61,7 +62,7 @@ public class MainActivity extends AppCompatActivity {
         resultadoRepositorio = new ResultadoRepositorio(getApplication());
 
         sharedPrefs = PreferenceManager.getDefaultSharedPreferences(this);
-        updatePlayerNames();
+        updatePreferences();
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -72,7 +73,7 @@ public class MainActivity extends AppCompatActivity {
         // Instancia el ViewModel y el juego, y asigna observadores a los huecos
         numInicialSemillas = getResources().getInteger(R.integer.intNumInicialSemillas);
         bantumiVM = new ViewModelProvider(this).get(BantumiViewModel.class);
-        juegoBantumi = new JuegoBantumi(bantumiVM, JuegoBantumi.Turno.turnoJ1, numInicialSemillas);
+        juegoBantumi = new JuegoBantumi(bantumiVM, player1FirsTurn ? JuegoBantumi.Turno.turnoJ1 : JuegoBantumi.Turno.turnoJ2, numInicialSemillas);
         crearObservadores();
     }
 
@@ -235,7 +236,7 @@ public class MainActivity extends AppCompatActivity {
                         .setMessage(R.string.textConfirmRestartMessage)
                         .setPositiveButton(android.R.string.ok,
                                 (dialog, which) -> {
-                                    juegoBantumi.reiniciar();
+                                    juegoBantumi.reiniciar(player1FirsTurn ? JuegoBantumi.Turno.turnoJ1 : JuegoBantumi.Turno.turnoJ2);
                                     Snackbar.make(
                                             findViewById(android.R.id.content),
                                             getString(R.string.txtMatchRestarted),
@@ -322,10 +323,10 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        updatePlayerNames();
+        updatePreferences();
     }
 
-    private void updatePlayerNames() {
+    private void updatePreferences() {
         String defaultP1 = getString(R.string.txtPlayer1);
         String defaultP2 = getString(R.string.txtPlayer2);
 
@@ -334,5 +335,7 @@ public class MainActivity extends AppCompatActivity {
 
         TextView jugador2TextView = findViewById(R.id.tvPlayer2);
         jugador2TextView.setText(sharedPrefs.getString("pref_player2_name", defaultP2));
+
+        player1FirsTurn = "1".equals(sharedPrefs.getString("pref_player_starts", "1"));
     }
 }
