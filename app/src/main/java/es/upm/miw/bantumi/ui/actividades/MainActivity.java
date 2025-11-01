@@ -3,11 +3,15 @@ package es.upm.miw.bantumi.ui.actividades;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -45,6 +49,9 @@ public class MainActivity extends AppCompatActivity {
     private SharedPreferences sharedPrefs;
     private ResultadoRepositorio resultadoRepositorio;
     private boolean player1FirsTurn;
+    private String activePlayerColor;
+    private String cellColor;
+    private String backgroundColor;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -115,15 +122,15 @@ public class MainActivity extends AppCompatActivity {
         switch (turnoActual) {
             case turnoJ1:
                 tvJugador1.setTextColor(getColor(R.color.white));
-                tvJugador1.setBackgroundColor(getColor(android.R.color.holo_blue_light));
+                tvJugador1.setBackgroundColor(Color.parseColor(activePlayerColor));
                 tvJugador2.setTextColor(getColor(R.color.black));
-                tvJugador2.setBackgroundColor(getColor(R.color.white));
+                tvJugador2.setBackgroundColor(Color.parseColor(sharedPrefs.getString("pref_background_color", "#FFFFFF")));
                 break;
             case turnoJ2:
                 tvJugador1.setTextColor(getColor(R.color.black));
-                tvJugador1.setBackgroundColor(getColor(R.color.white));
+                tvJugador1.setBackgroundColor(Color.parseColor(sharedPrefs.getString("pref_background_color", "#FFFFFF")));
                 tvJugador2.setTextColor(getColor(R.color.white));
-                tvJugador2.setBackgroundColor(getColor(android.R.color.holo_blue_light));
+                tvJugador2.setBackgroundColor(Color.parseColor(activePlayerColor));
                 break;
             default:
                 tvJugador1.setTextColor(getColor(R.color.black));
@@ -167,6 +174,7 @@ public class MainActivity extends AppCompatActivity {
                         .setTitle(R.string.aboutTitle)
                         .setMessage(R.string.aboutMessage)
                         .setPositiveButton(android.R.string.ok, null)
+                        .setNegativeButton(android.R.string.cancel, null)
                         .show();
                 return true;
 
@@ -187,6 +195,7 @@ public class MainActivity extends AppCompatActivity {
                                 .setTitle(R.string.txtMatchAlreadyStored)
                                 .setMessage(R.string.txtWouldLikeToRecoverMatch)
                                 .setPositiveButton(android.R.string.ok, (dialog, which) -> applyStoredGame(finalExistingGame))
+                                .setNegativeButton(android.R.string.cancel, null)
                                 .show();
                     }
                 } else {
@@ -243,6 +252,7 @@ public class MainActivity extends AppCompatActivity {
                                             Snackbar.LENGTH_LONG
                                     ).show();
                                 })
+                        .setNegativeButton(android.R.string.cancel, null)
                         .show();
                 return true;
 
@@ -337,5 +347,24 @@ public class MainActivity extends AppCompatActivity {
         jugador2TextView.setText(sharedPrefs.getString("pref_player2_name", defaultP2));
 
         player1FirsTurn = "1".equals(sharedPrefs.getString("pref_player_starts", "1"));
+
+        activePlayerColor = sharedPrefs.getString("pref_active_player_color", "#ff33b5e5");
+
+        backgroundColor = sharedPrefs.getString("pref_background_color", "#FFFFFF");
+        RelativeLayout l = findViewById(R.id.main);
+        l.setBackgroundColor(Color.parseColor(backgroundColor));
+
+        cellColor = sharedPrefs.getString("pref_cell_color", "#FFFF00");
+        int[] positions = {0,1,2,3,4,5,7,8,9,10,11,12};
+        for (int pos : positions) {
+            String name = String.format(Locale.getDefault(), "casilla_%02d", pos);
+            int id = getResources().getIdentifier(name, "id", getPackageName());
+            if (id != 0) {
+                Button b = findViewById(id);
+                if (b != null) {
+                    b.setBackgroundColor(Color.parseColor(cellColor));
+                }
+            }
+        }
     }
 }

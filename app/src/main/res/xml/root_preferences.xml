@@ -19,13 +19,40 @@
 
     <PreferenceCategory app:title="Datos del juego">
 
-    <DropDownPreference
-        android:key="pref_player_starts"
-        android:title="Jugador que empieza"
-        android:entries="@array/pref_player_starts_entries"
-        android:entryValues="@array/pref_player_starts_entry_values"
-        android:defaultValue="1"
-        app:useSimpleSummaryProvider="true" />
+        <DropDownPreference
+            android:key="pref_player_starts"
+            android:title="Jugador que empieza"
+            android:entries="@array/pref_player_starts_entries"
+            android:entryValues="@array/pref_player_starts_entry_values"
+            android:defaultValue="1"
+            app:useSimpleSummaryProvider="true" />
+
+        <DropDownPreference
+            android:key="pref_background_color"
+            android:title="Color fondo"
+            android:entries="@array/pref_colors_entries"
+            android:entryValues="@array/pref_colors_entry_values"
+            android:defaultValue="#FFFFFF"
+            app:useSimpleSummaryProvider="true">
+        </DropDownPreference>
+
+        <DropDownPreference
+            android:key="pref_cell_color"
+            android:title="Color casillas"
+            android:entries="@array/pref_colors_entries"
+            android:entryValues="@array/pref_colors_entry_values"
+            android:defaultValue="#FFFF00"
+            app:useSimpleSummaryProvider="true">
+        </DropDownPreference>
+
+        <DropDownPreference
+            android:key="pref_active_player_color"
+            android:title="Color jugador activo"
+            android:entries="@array/pref_colors_entries"
+            android:entryValues="@array/pref_colors_entry_values"
+            android:defaultValue="#0000FF"
+            app:useSimpleSummaryProvider="true">
+        </DropDownPreference>
 
     </PreferenceCategory>
 

@@ -10,6 +10,7 @@ roomRuntimeVersion = "2.8.2"
 preferenceVersion = "1.2.1"
 activityVersion = "1.11.0"
 recyclerviewVersion = "1.4.0"
+colorpickerVersion = "1.1.0"
 
 [libraries]
 appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appCompatVersion" }
@@ -24,6 +25,7 @@ androidx-room-runtime = { group = "androidx.room", name = "room-runtime", versio
 androidx-preference = { group = "androidx.preference", name = "preference", version.ref = "preferenceVersion" }
 androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "activityVersion" }
 androidx-recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version.ref = "recyclerviewVersion" }
+colorpicker = { group = "com.jaredrummler", name = "colorpicker", version.ref = "colorpickerVersion" }
 
 [plugins]
 android-application = { id = 'com.android.application', version.ref = 'agpVersion' }
