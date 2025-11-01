@@ -47,5 +47,11 @@
     <string name="txtDialogoFinalTitulo">Fin del juego</string>
     <string name="txtDialogoFinalPregunta">¿Desea jugar otra partida?</string>
     <string name="txtMatchRestarted">Partida reiniciada</string>
+    <string name="textMatchStored">Nueva partida guardada</string>
+    <string name="textMatchUpdated">Partida actualizada</string>
+    <string name="textRestartMatch">Reiniciar Partida</string>
+    <string name="textConfirmRestartMessage">¿Está seguro que desea reiniciar la partida? Se perderá el progreso actual si no lo has grabado.</string>
+    <string name="txtMatchAlreadyStored">Ya existe una partida guardada</string>
+    <string name="txtWouldYouLikeToOverride">¿Desea sobrescribirla?</string>
 
 </resources>

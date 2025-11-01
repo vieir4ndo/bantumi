@@ -2,10 +2,11 @@ package es.upm.miw.bantumi.dominio.logica;
 
 import android.util.Log;
 
+import org.json.JSONObject;
+
 import es.upm.miw.bantumi.ui.viewmodel.BantumiViewModel;
 
 public class JuegoBantumi {
-
     public static final int NUM_POSICIONES = 14;
     // Posiciones 0-5: campo jugador 1
     // Posición 6: depósito jugador 1
@@ -204,8 +205,20 @@ public class JuegoBantumi {
      * @return juego serializado
      */
     public String serializa() {
-        // @TODO
-        return null;
+        try {
+            org.json.JSONObject root = new org.json.JSONObject();
+            root.put("turno", (turnoActual() != null) ? turnoActual().name() : JSONObject.NULL);
+            org.json.JSONArray seeds = new org.json.JSONArray();
+            for (int i = 0; i < NUM_POSICIONES; i++) {
+                seeds.put(getSemillas(i));
+            }
+            root.put("seeds", seeds);
+            root.put("numInicialSemillas", this.numInicialSemillas);
+            return root.toString();
+        } catch (org.json.JSONException e) {
+            Log.e("MiW", "serializa: error JSON", e);
+            return null;
+        }
     }
 
     /**
@@ -214,7 +227,30 @@ public class JuegoBantumi {
      * @param juegoSerializado cadena que representa el estado completo del juego
      */
     public void deserializa(String juegoSerializado) {
-        // @TODO
+        if (juegoSerializado == null || juegoSerializado.isEmpty()) return;
+        try {
+            org.json.JSONObject root = new org.json.JSONObject(juegoSerializado);
+            if (root.has("seeds")) {
+                org.json.JSONArray seeds = root.getJSONArray("seeds");
+                if (seeds.length() == NUM_POSICIONES) {
+                    for (int i = 0; i < NUM_POSICIONES; i++) {
+                        setSemillas(i, seeds.getInt(i));
+                    }
+                } else {
+                    Log.e("MiW", "deserializa: seeds length mismatch (" + seeds.length() + ")");
+                }
+            }
+            if (root.has("turno")) {
+                String turnoStr = root.getString("turno");
+                try {
+                    setTurno(Turno.valueOf(turnoStr));
+                } catch (IllegalArgumentException iae) {
+                    Log.e("MiW", "deserializa: turno non valido -> " + turnoStr, iae);
+                }
+            }
+        } catch (org.json.JSONException e) {
+            Log.e("MiW", "deserializa: error parsing JSON", e);
+        }
     }
 
     /**

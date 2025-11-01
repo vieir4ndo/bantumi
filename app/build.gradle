@@ -38,8 +38,12 @@ dependencies {
 
     // LiveData
     implementation libs.androidx.lifecycle.livedata
-
     implementation libs.androidx.lifecycle.livedata.core
+
+    // Room components
+    implementation libs.androidx.room.common
+    annotationProcessor libs.androidx.room.compiler
+    implementation libs.androidx.room.runtime
 }
 
 java {

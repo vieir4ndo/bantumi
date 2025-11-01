@@ -1,6 +1,7 @@
 package es.upm.miw.bantumi.ui.actividades;
 
 import android.app.AlertDialog;
+import android.app.Application;
 import android.content.DialogInterface;
 import android.os.Bundle;
 import android.util.Log;
@@ -19,8 +20,11 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.snackbar.Snackbar;
 
+import java.util.List;
 import java.util.Locale;
 
+import es.upm.miw.bantumi.datos.Juego;
+import es.upm.miw.bantumi.datos.JuegoRepositorio;
 import es.upm.miw.bantumi.ui.fragmentos.FinalAlertDialog;
 import es.upm.miw.bantumi.R;
 import es.upm.miw.bantumi.dominio.logica.JuegoBantumi;
@@ -32,11 +36,21 @@ public class MainActivity extends AppCompatActivity {
     public JuegoBantumi juegoBantumi;
     private BantumiViewModel bantumiVM;
     int numInicialSemillas;
+    private JuegoRepositorio mRepository;
+    private List<Juego> mCachedJuegos;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        mRepository = new JuegoRepositorio(getApplication());
+        mRepository.getAllJuegos().observe(this, new Observer<List<Juego>>() {
+            @Override
+            public void onChanged(List<Juego> juegos) {
+                mCachedJuegos = juegos;
+            }
+        });
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -142,21 +156,49 @@ public class MainActivity extends AppCompatActivity {
 
             // @TODO!!! resto opciones
 
-            case R.id.opcReiniciarPartida:
-                new AlertDialog.Builder(this)
-                        .setTitle("Reiniciar Partida")
-                        .setMessage("¿Está seguro que desea reiniciar la partida? Se perderá el progreso actual si no lo has grabado.")
-                        .setPositiveButton(android.R.string.ok,
-                                new DialogInterface.OnClickListener() {
-                                    @Override
-                                    public void onClick(DialogInterface dialog, int which) {
-                                        juegoBantumi.reiniciar();
+            case R.id.opcGuardarPartida:
+                final String serializedGame = juegoBantumi.serializa();
+
+                Juego existingGame = (mCachedJuegos == null || mCachedJuegos.isEmpty()) ? null : mCachedJuegos.get(0);
+
+                if (existingGame != null) {
+                    new AlertDialog.Builder(MainActivity.this)
+                            .setTitle(R.string.txtMatchAlreadyStored)
+                            .setMessage(R.string.txtWouldYouLikeToOverride)
+                            .setPositiveButton(android.R.string.ok,
+                                    (dialog, which) -> {
+                                        mRepository.updateJuego(existingGame.getUid(), serializedGame);
                                         Snackbar.make(
                                                 findViewById(android.R.id.content),
-                                                getString(R.string.txtMatchRestarted),
+                                                getString(R.string.textMatchUpdated),
                                                 Snackbar.LENGTH_LONG
                                         ).show();
-                                    }
+                                    })
+                            .setNegativeButton(android.R.string.cancel, null)
+                            .show();
+                } else {
+                    Juego juego = new Juego(serializedGame);
+                    mRepository.insert(juego);
+                    Snackbar.make(
+                            findViewById(android.R.id.content),
+                            getString(R.string.textMatchStored),
+                            Snackbar.LENGTH_LONG
+                    ).show();
+                }
+                return true;
+
+            case R.id.opcReiniciarPartida:
+                new AlertDialog.Builder(this)
+                        .setTitle(R.string.textRestartMatch)
+                        .setMessage(R.string.textConfirmRestartMessage)
+                        .setPositiveButton(android.R.string.ok,
+                                (dialog, which) -> {
+                                    juegoBantumi.reiniciar();
+                                    Snackbar.make(
+                                            findViewById(android.R.id.content),
+                                            getString(R.string.txtMatchRestarted),
+                                            Snackbar.LENGTH_LONG
+                                    ).show();
                                 })
                         .show();
                 return true;
