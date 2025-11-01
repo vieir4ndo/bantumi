@@ -42,6 +42,8 @@ dependencies {
 
     // Room components
     implementation libs.androidx.room.common
+    implementation libs.androidx.preference
+    implementation libs.material
     annotationProcessor libs.androidx.room.compiler
     implementation libs.androidx.room.runtime
 }

@@ -1,8 +1,8 @@
 package es.upm.miw.bantumi.ui.actividades;
 
 import android.app.AlertDialog;
-import android.app.Application;
-import android.content.DialogInterface;
+import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Menu;
@@ -25,10 +25,14 @@ import java.util.Locale;
 
 import es.upm.miw.bantumi.datos.Juego;
 import es.upm.miw.bantumi.datos.JuegoRepositorio;
+import es.upm.miw.bantumi.datos.Resultado;
+import es.upm.miw.bantumi.datos.ResultadoRepositorio;
 import es.upm.miw.bantumi.ui.fragmentos.FinalAlertDialog;
 import es.upm.miw.bantumi.R;
 import es.upm.miw.bantumi.dominio.logica.JuegoBantumi;
 import es.upm.miw.bantumi.ui.viewmodel.BantumiViewModel;
+
+import androidx.preference.PreferenceManager;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -38,6 +42,9 @@ public class MainActivity extends AppCompatActivity {
     int numInicialSemillas;
     private JuegoRepositorio mRepository;
     private List<Juego> mCachedJuegos;
+    private SharedPreferences sharedPrefs;
+
+    private ResultadoRepositorio resultadoRepositorio;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,6 +58,11 @@ public class MainActivity extends AppCompatActivity {
                 mCachedJuegos = juegos;
             }
         });
+
+        resultadoRepositorio = new ResultadoRepositorio(getApplication());
+
+        sharedPrefs = PreferenceManager.getDefaultSharedPreferences(this);
+        updatePlayerNames();
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -145,9 +157,9 @@ public class MainActivity extends AppCompatActivity {
         Juego existingGame = null;
 
         switch (item.getItemId()) {
-//            case R.id.opcAjustes: // @todo Preferencias
-//                startActivity(new Intent(this, BantumiPrefs.class));
-//                return true;
+            case R.id.opcAjustes:
+                startActivity(new Intent(this, SettingsActivity.class));
+                return true;
             case R.id.opcAcercaDe:
                 new AlertDialog.Builder(this)
                         .setTitle(R.string.aboutTitle)
@@ -291,9 +303,33 @@ public class MainActivity extends AppCompatActivity {
             texto = "¡¡¡ EMPATE !!!";
         }
 
-        // @TODO guardar puntuación
+        Resultado r = new Resultado(
+                sharedPrefs.getString("pref_player1_name", getString(R.string.txtPlayer1)),
+                sharedPrefs.getString("pref_player2_name", getString(R.string.txtPlayer2)),
+                System.currentTimeMillis(),
+                juegoBantumi.getSemillas(6),
+                juegoBantumi.getSemillas(13)
+        );
+        resultadoRepositorio.insert(r);
 
         // terminar
         new FinalAlertDialog(texto).show(getSupportFragmentManager(), "ALERT_DIALOG");
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        updatePlayerNames();
+    }
+
+    private void updatePlayerNames() {
+        String defaultP1 = getString(R.string.txtPlayer1);
+        String defaultP2 = getString(R.string.txtPlayer2);
+
+        TextView jugador1TextView = findViewById(R.id.tvPlayer1);
+        jugador1TextView.setText(sharedPrefs.getString("pref_player1_name", defaultP1));
+
+        TextView jugador2TextView = findViewById(R.id.tvPlayer2);
+        jugador2TextView.setText(sharedPrefs.getString("pref_player2_name", defaultP2));
     }
 }
