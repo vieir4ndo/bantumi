@@ -72,6 +72,8 @@
     <string name="txtBestResultsDeleted">Todos los registros han sido borrados</string>
     <string name="txtNoRegistersToDelete">No hay registros para borrar</string>
     <string name="txtNoRegistersFound">No se han encontrado registros</string>
+    <string name="txtYouAreAboutToDeleteBestResults">Esta acción eliminará todos los resultados</string>
+    <string name="txtAreYouSureOfDeletingResults">Los resultados se eliminarán de forma permanente ¿Desea continuar?</string>
 
     <!-- Placeholder / No implementado -->
     <string name="txtSinImplementar">¡No implementado aún!</string>

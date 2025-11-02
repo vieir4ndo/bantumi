@@ -1,5 +1,6 @@
 package es.upm.miw.bantumi.ui.actividades;
 
+import android.app.AlertDialog;
 import android.os.Bundle;
 import android.view.View;
 
@@ -67,12 +68,20 @@ public class BestResultsActivity extends AppCompatActivity {
 
     public void borrarResultados(View view) {
         if (mCachedResultados != null) {
-            resultadoRepositorio.deleteAll();
-            Snackbar.make(
-                    findViewById(android.R.id.content),
-                    getString(R.string.txtBestResultsDeleted),
-                    Snackbar.LENGTH_LONG
-            ).show();
+            new AlertDialog.Builder(this)
+                    .setTitle(R.string.txtYouAreAboutToDeleteBestResults)
+                    .setMessage(R.string.txtAreYouSureOfDeletingResults)
+                    .setPositiveButton(android.R.string.ok,
+                            (dialog, which) -> {
+                                resultadoRepositorio.deleteAll();
+                                Snackbar.make(
+                                        findViewById(android.R.id.content),
+                                        getString(R.string.txtBestResultsDeleted),
+                                        Snackbar.LENGTH_LONG
+                                ).show();
+                            })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
         }else {
             Snackbar.make(
                     findViewById(android.R.id.content),
