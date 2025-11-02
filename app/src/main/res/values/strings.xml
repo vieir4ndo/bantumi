@@ -1,6 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!-- App -->
     <string name="app_name">Bantumi</string>
 
+    <!-- Jugadores -->
     <string name="txtPlayer1">Jugador 1</string>
     <string name="txtPlayer2">Jugador 2</string>
     <string name="txtBtnReset">Reset</string>
@@ -9,20 +13,18 @@
     <integer name="intNumInicialSemillas">4</integer>
     <string name="txtInitialScore">0</string>
 
-    <!-- Mensaje opción sin implementar -->
-    <string name="txtSinImplementar">¡No implementado aún!</string>
-
-    <!-- Opciones -->
+    <!-- Menu -->
     <string name="txtReiniciarPartida">Reiniciar</string>
     <string name="txtOpcionGuardar">Guardar Partida</string>
     <string name="txtOpcionRecuperar">Recuperar Partida</string>
-    <string name="txtOpcionMejoresResultados">Mejores Resultados</string>
     <string name="txtOpcionBorrarPartida">Borrar Partida</string>
+    <string name="txtOpcionMejoresResultados">Mejores Resultados</string>
 
-    <!-- Acerca de -->
+    <!-- Informaciones -->
     <string name="aboutText">Acerca de</string>
     <string name="aboutTitle">¿Cómo se juega?</string>
-    <string name="aboutMessage"><p>Cada jugador elige una de sus 6 casillas -que no puede estar vacía-, recoge
+    <string name="aboutMessage"><![CDATA[
+        <p>Cada jugador elige una de sus 6 casillas -que no puede estar vacía-, recoge
         todas las semillas que contenga y las “siembra” una a una en sentido contrario a las agujas del reloj
         en las siguientes casillas del tablero (excepto en el almacén del oponente). Se aplican las siguientes reglas:</p>
         <ul>
@@ -34,7 +36,7 @@
                 de las casillas</li>
         </ul>
         <p>Gana el jugador que consiga en su almacén el mayor número de semillas</p>
-    </string>
+    ]]></string>
 
     <!-- Preferencias -->
     <string name="preferencesText">Ajustes</string>
@@ -44,7 +46,7 @@
     <string name="prefTituloCategoria2">Ajustes del juego</string>
     <string name="prefTituloCategoria3">Más información…</string>
 
-    <!-- Diálogo Final -->
+    <!-- Dialog y mensajes -->
     <string name="txtDialogoFinalTitulo">Fin del juego</string>
     <string name="txtDialogoFinalPregunta">¿Desea jugar otra partida?</string>
     <string name="txtMatchRestarted">Partida reiniciada</string>
@@ -55,13 +57,23 @@
     <string name="txtMatchAlreadyStored">Ya existe una partida guardada</string>
     <string name="txtWouldYouLikeToOverride">¿Desea sobrescribirla?</string>
     <string name="txtNoStoredMatch">No hay ninguna partida guardada</string>
-    <string name="textMatchRecovered">Partida recuperada con succeso!</string>
+    <string name="textMatchRecovered">Partida recuperada con éxito!</string>
     <string name="txtWouldLikeToRecoverMatch">¿Desea recuperarla? Se perderá la partida actual si no la ha guardado.</string>
-    <string name="txtBestResults">Mejores Resultados</string>
-
     <string name="txtDeleteStoredMatch">Borrar partida guardada</string>
     <string name="txtConfirmDeleteStoredMatch">¿Está seguro que desea borrar la partida guardada?</string>
     <string name="txtStoredMatchDeleted">Partida borrada</string>
     <string name="txtErrorDeletingStoredMatch">Hubo un error al borrar la partida guardada</string>
     <string name="txtNoStoredMatchToDelete">No hay ninguna partida guardada para borrar</string>
+    <string name="txtErrorStoringMatch">Hubo un error al guardar la partida</string>
+
+    <!-- Mejores resultados -->
+    <string name="txtBestResults">Mejores Resultados</string>
+    <string name="btnClearResults">Borrar todos los registros</string>
+    <string name="txtBestResultsDeleted">Todos los registros han sido borrados</string>
+    <string name="txtNoRegistersToDelete">No hay registros para borrar</string>
+    <string name="txtNoRegistersFound">No se han encontrado registros</string>
+
+    <!-- Placeholder / No implementado -->
+    <string name="txtSinImplementar">¡No implementado aún!</string>
+
 </resources>

@@ -1,6 +1,7 @@
 package es.upm.miw.bantumi.ui.actividades;
 
 import android.os.Bundle;
+import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.ViewCompat;
@@ -8,6 +9,8 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.Observer;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.snackbar.Snackbar;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -44,6 +47,10 @@ public class BestResultsActivity extends AppCompatActivity {
                     }
                 }
 
+                if (resultados == null || resultados.isEmpty()) {
+                    items.add(getString(R.string.txtNoRegistersFound));
+                }
+
                 BestResultsAdapter adapter = new BestResultsAdapter(items);
                 rv.setAdapter(adapter);
             }
@@ -56,5 +63,22 @@ public class BestResultsActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+    }
+
+    public void borrarResultados(View view) {
+        if (mCachedResultados != null) {
+            resultadoRepositorio.deleteAll();
+            Snackbar.make(
+                    findViewById(android.R.id.content),
+                    getString(R.string.txtBestResultsDeleted),
+                    Snackbar.LENGTH_LONG
+            ).show();
+        }else {
+            Snackbar.make(
+                    findViewById(android.R.id.content),
+                    getString(R.string.txtNoRegistersToDelete),
+                    Snackbar.LENGTH_LONG
+            ).show();
+        }
     }
 }

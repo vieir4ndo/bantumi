@@ -43,7 +43,6 @@ public class MainActivity extends AppCompatActivity {
     int numInicialSemillas;
     private SharedPreferences sharedPrefs;
     private ResultadoRepositorio resultadoRepositorio;
-
     private JuegoRepositorio mRepository;
     private boolean player1FirsTurn;
     private String activePlayerColor;
@@ -215,12 +214,21 @@ public class MainActivity extends AppCompatActivity {
                             .setNegativeButton(android.R.string.cancel, null)
                             .show();
                 } else {
-                    mRepository.guardar(serializedGameToStore);
-                    Snackbar.make(
-                            findViewById(android.R.id.content),
-                            getString(R.string.textMatchStored),
-                            Snackbar.LENGTH_LONG
-                    ).show();
+                    boolean guardado = mRepository.guardar(serializedGameToStore);
+                    if (!guardado) {
+                        Snackbar.make(
+                                findViewById(android.R.id.content),
+                                getString(R.string.txtErrorStoringMatch),
+                                Snackbar.LENGTH_LONG
+                        ).show();
+                    }
+                    else {
+                        Snackbar.make(
+                                findViewById(android.R.id.content),
+                                getString(R.string.textMatchStored),
+                                Snackbar.LENGTH_LONG
+                        ).show();
+                    }
                 }
                 return true;
 
@@ -285,6 +293,11 @@ public class MainActivity extends AppCompatActivity {
         return true;
     }
 
+    /**
+     * Aplica el estado del juego almacenado
+     *
+     * @param serializedGame representación serializada del juego
+     */
     private void applyStoredGame(String serializedGame) {
         juegoBantumi.deserializa(serializedGame);
         Snackbar.make(findViewById(android.R.id.content),
@@ -346,6 +359,9 @@ public class MainActivity extends AppCompatActivity {
         updatePreferences();
     }
 
+    /**
+     * Actualiza las preferencias de la aplicación
+     */
     private void updatePreferences() {
         String defaultP1 = getString(R.string.txtPlayer1);
         String defaultP2 = getString(R.string.txtPlayer2);

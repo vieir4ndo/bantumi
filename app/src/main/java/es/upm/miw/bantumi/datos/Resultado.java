@@ -9,7 +9,6 @@ import java.util.Date;
 @Entity(tableName = Resultado.TABLA)
 public class Resultado {
     static public final String TABLA = "resultados";
-
     @PrimaryKey(autoGenerate = true)
     protected int uid;
     protected String nombreJugador1;
@@ -59,9 +58,9 @@ public class Resultado {
     @Override
     public String toString() {
         return "Nombre Jugador 1: " + nombreJugador1 + "\n" +
-                "Nombre Jugador 2: " + nombreJugador2 + "\n" +
-                "Fecha: " + getFechaAsDate().toString() + "\n" +
-                "Puntuación Jugador 1: " + puntuacionJugador1 + "\n" +
-                "Puntuación Jugador 2: " + puntuacionJugador2 + "\n";
+               "Nombre Jugador 2: " + nombreJugador2 + "\n" +
+               "Fecha: " + getFechaAsDate().toString() + "\n" +
+               "Puntuación Jugador 1: " + puntuacionJugador1 + "\n" +
+               "Puntuación Jugador 2: " + puntuacionJugador2 + "\n";
     }
 }

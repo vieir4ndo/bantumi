@@ -1,0 +1,30 @@
+# Bantumi
+
+## Funcionalidades implementadas
+
+1. **Reiniciar partida**
+   Opción *“Reiniciar”* con un diálogo de confirmación que restaura el estado inicial del juego.
+
+2. **Guardar partida**
+   Permite guardar el estado actual en un único archivo JSON dentro del almacenamiento privado de la aplicación (`juego.json`).
+
+3. **Recuperar partida**
+   Carga la partida guardada si existe. Si el estado actual ha cambiado, se solicita confirmación antes de reemplazarlo.
+
+4. **Guardar puntuación**
+   Al finalizar una partida, se almacena un registro en la base de datos Room con la siguiente información:
+   - Nombre del jugador 1
+   - Nombre del jugador 2
+   - Fecha de la partida
+   - Número de semillas del jugador 1
+   - Número de semillas del jugador 2
+
+5. **Mejores resultados**
+   Pantalla con los 10 mejores resultados, ordenados por número de semillas.
+   Incluye una opción para eliminar todos los registros, con confirmación previa.
+
+6. **Funcionalidades opcionales**
+   - **6.1** Introducir el nombre de los jugadores en las preferencias.
+   - **6.2** Permitir elegir qué jugador realiza el primer movimiento en las preferencias.
+   - **6.3** Modificar los colores de la pagina principal de la aplicación en las preferencias.
+   - **6.4** *Borrar partida guardada:* opción en el menú para eliminar el archivo de guardado, con confirmación.

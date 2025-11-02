@@ -7,16 +7,15 @@
     android:orientation="vertical"
     tools:context=".ui.actividades.BestResultsActivity">
 
-    <TextView
-        android:id="@+id/tvBestResults"
+    <Button
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:id="@+id/btnClearResults"
+        android:text="@string/btnClearResults"
         android:layout_gravity="center_horizontal"
-        android:layout_marginBottom="20dp"
-        android:padding="16dp"
-        android:text="@string/txtBestResults"
-        android:textAlignment="center"
-        android:textSize="24sp" />
+        android:onClick="borrarResultados"
+        android:layout_marginBottom="10dp"
+        android:layout_marginTop="10dp"/>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvBestResults"

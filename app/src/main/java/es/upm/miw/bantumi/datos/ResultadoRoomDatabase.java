@@ -14,11 +14,8 @@ import java.util.concurrent.Executors;
 @Database(entities = {Resultado.class}, version = 1, exportSchema = false)
 public abstract class ResultadoRoomDatabase extends RoomDatabase {
     public static final String BASE_DATOS = Resultado.TABLA + ".db";
-
     public abstract ResultadoDAO resultadoDAO();
-
     private static volatile ResultadoRoomDatabase INSTANCE;
-
     private static final int NUMBER_OF_THREADS = 4;
     static final ExecutorService databaseWriteExecutor =
             Executors.newFixedThreadPool(NUMBER_OF_THREADS);

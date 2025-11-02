@@ -255,12 +255,15 @@ public class JuegoBantumi {
 
     /**
      * Reinicia el juego usando el número inicial de semillas almacenado.
-     * Reinicia al turno J1 por defecto.
+     * Reinicia al turno informado.
      */
     public void reiniciar(Turno turno) {
         inicializar(turno);
     }
 
+    /**
+     * @return true si el juego está en estado inicial
+     */
     public boolean estaEnEstadoInicial(){
         for (int i = 0; i < NUM_POSICIONES; i++) {
             if (i == 6 || i == 13) {

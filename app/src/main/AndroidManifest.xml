@@ -14,11 +14,12 @@
         tools:targetApi="s">
         <activity
             android:name=".ui.actividades.BestResultsActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:label="@string/txtBestResults"/>
         <activity
             android:name=".ui.actividades.SettingsActivity"
-            android:exported="true"
-            android:label="@string/preferencesText"></activity>
+            android:exported="false"
+            android:label="@string/preferencesText"/>
         <activity
             android:name=".ui.actividades.MainActivity"
             android:exported="true">

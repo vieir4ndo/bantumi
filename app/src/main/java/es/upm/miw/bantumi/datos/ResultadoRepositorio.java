@@ -6,7 +6,6 @@ import java.util.List;
 
 public class ResultadoRepositorio {
     private ResultadoDAO mResultadoDao;
-
     private LiveData<List<Resultado>> mResultados;
 
     /**
