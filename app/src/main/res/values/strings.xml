@@ -17,6 +17,7 @@
     <string name="txtOpcionGuardar">Guardar Partida</string>
     <string name="txtOpcionRecuperar">Recuperar Partida</string>
     <string name="txtOpcionMejoresResultados">Mejores Resultados</string>
+    <string name="txtOpcionBorrarPartida">Borrar Partida</string>
 
     <!-- Acerca de -->
     <string name="aboutText">Acerca de</string>
@@ -58,4 +59,9 @@
     <string name="txtWouldLikeToRecoverMatch">¿Desea recuperarla? Se perderá la partida actual si no la ha guardado.</string>
     <string name="txtBestResults">Mejores Resultados</string>
 
+    <string name="txtDeleteStoredMatch">Borrar partida guardada</string>
+    <string name="txtConfirmDeleteStoredMatch">¿Está seguro que desea borrar la partida guardada?</string>
+    <string name="txtStoredMatchDeleted">Partida borrada</string>
+    <string name="txtErrorDeletingStoredMatch">Hubo un error al borrar la partida guardada</string>
+    <string name="txtNoStoredMatchToDelete">No hay ninguna partida guardada para borrar</string>
 </resources>

@@ -10,7 +10,6 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
-import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -24,10 +23,8 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.snackbar.Snackbar;
 
-import java.util.List;
 import java.util.Locale;
 
-import es.upm.miw.bantumi.datos.Juego;
 import es.upm.miw.bantumi.datos.JuegoRepositorio;
 import es.upm.miw.bantumi.datos.Resultado;
 import es.upm.miw.bantumi.datos.ResultadoRepositorio;
@@ -44,10 +41,10 @@ public class MainActivity extends AppCompatActivity {
     public JuegoBantumi juegoBantumi;
     private BantumiViewModel bantumiVM;
     int numInicialSemillas;
-    private JuegoRepositorio mRepository;
-    private List<Juego> mCachedJuegos;
     private SharedPreferences sharedPrefs;
     private ResultadoRepositorio resultadoRepositorio;
+
+    private JuegoRepositorio mRepository;
     private boolean player1FirsTurn;
     private String activePlayerColor;
     private String cellColor;
@@ -58,15 +55,9 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        mRepository = new JuegoRepositorio(getApplication());
-        mRepository.getAllJuegos().observe(this, new Observer<List<Juego>>() {
-            @Override
-            public void onChanged(List<Juego> juegos) {
-                mCachedJuegos = juegos;
-            }
-        });
-
         resultadoRepositorio = new ResultadoRepositorio(getApplication());
+
+        mRepository = new JuegoRepositorio(getApplication());
 
         sharedPrefs = PreferenceManager.getDefaultSharedPreferences(this);
         updatePreferences();
@@ -161,8 +152,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        Juego existingGame = null;
-
         switch (item.getItemId())
         {
             case R.id.opcAjustes:
@@ -183,18 +172,17 @@ public class MainActivity extends AppCompatActivity {
                 return true;
 
             case R.id.opcRecuperarPartida:
-                existingGame = (mCachedJuegos == null || mCachedJuegos.isEmpty()) ? null : mCachedJuegos.get(0);
+                String serializedGame = mRepository.recuperar();
 
-                if (existingGame != null) {
+                if (serializedGame != null) {
                     if (juegoBantumi.estaEnEstadoInicial()){
-                        applyStoredGame(existingGame);
+                        applyStoredGame(serializedGame);
                     }
                     else {
-                        Juego finalExistingGame = existingGame;
                         new AlertDialog.Builder(this)
                                 .setTitle(R.string.txtMatchAlreadyStored)
                                 .setMessage(R.string.txtWouldLikeToRecoverMatch)
-                                .setPositiveButton(android.R.string.ok, (dialog, which) -> applyStoredGame(finalExistingGame))
+                                .setPositiveButton(android.R.string.ok, (dialog, which) -> applyStoredGame(serializedGame))
                                 .setNegativeButton(android.R.string.cancel, null)
                                 .show();
                     }
@@ -208,18 +196,16 @@ public class MainActivity extends AppCompatActivity {
                 return true;
 
             case R.id.opcGuardarPartida:
-                final String serializedGame = juegoBantumi.serializa();
+                String serializedGameToStore = juegoBantumi.serializa();
+                String serializedGameStored = mRepository.recuperar();
 
-                existingGame = (mCachedJuegos == null || mCachedJuegos.isEmpty()) ? null : mCachedJuegos.get(0);
-
-                if (existingGame != null) {
-                    Juego finalExistingGame1 = existingGame;
+                if (serializedGameStored != null) {
                     new AlertDialog.Builder(MainActivity.this)
                             .setTitle(R.string.txtMatchAlreadyStored)
                             .setMessage(R.string.txtWouldYouLikeToOverride)
                             .setPositiveButton(android.R.string.ok,
                                     (dialog, which) -> {
-                                        mRepository.updateJuego(finalExistingGame1.getUid(), serializedGame);
+                                        mRepository.guardar(serializedGameToStore);
                                         Snackbar.make(
                                                 findViewById(android.R.id.content),
                                                 getString(R.string.textMatchUpdated),
@@ -229,8 +215,7 @@ public class MainActivity extends AppCompatActivity {
                             .setNegativeButton(android.R.string.cancel, null)
                             .show();
                 } else {
-                    Juego juego = new Juego(serializedGame);
-                    mRepository.insert(juego);
+                    mRepository.guardar(serializedGameToStore);
                     Snackbar.make(
                             findViewById(android.R.id.content),
                             getString(R.string.textMatchStored),
@@ -256,6 +241,40 @@ public class MainActivity extends AppCompatActivity {
                         .show();
                 return true;
 
+            case R.id.opcBorrarPartida:
+                String storedGame = mRepository.recuperar();
+                if (storedGame != null) {
+                    new AlertDialog.Builder(this)
+                            .setTitle(R.string.txtDeleteStoredMatch)
+                            .setMessage(R.string.txtConfirmDeleteStoredMatch)
+                            .setPositiveButton(android.R.string.ok,
+                                    (dialog, which) -> {
+                                        boolean deleted = mRepository.excluir();
+                                        if (deleted) {
+                                            Snackbar.make(
+                                                    findViewById(android.R.id.content),
+                                                    getString(R.string.txtStoredMatchDeleted),
+                                                    Snackbar.LENGTH_LONG
+                                            ).show();
+                                        } else {
+                                            Snackbar.make(
+                                                    findViewById(android.R.id.content),
+                                                    getString(R.string.txtErrorDeletingStoredMatch),
+                                                    Snackbar.LENGTH_LONG
+                                            ).show();
+                                        }
+                                    })
+                            .setNegativeButton(android.R.string.cancel, null)
+                            .show();
+                } else {
+                    Snackbar.make(
+                            findViewById(android.R.id.content),
+                            getString(R.string.txtNoStoredMatchToDelete),
+                            Snackbar.LENGTH_LONG
+                    ).show();
+                }
+                return true;
+
             default:
                 Snackbar.make(
                         findViewById(android.R.id.content),
@@ -266,16 +285,8 @@ public class MainActivity extends AppCompatActivity {
         return true;
     }
 
-    private void applyStoredGame(Juego game) {
-        if (game == null) return;
-        String serial = game.getJuegoSerializado();
-        if (serial == null) {
-            Snackbar.make(findViewById(android.R.id.content),
-                    getString(R.string.txtNoStoredMatch),
-                    Snackbar.LENGTH_LONG).show();
-            return;
-        }
-        juegoBantumi.deserializa(serial);
+    private void applyStoredGame(String serializedGame) {
+        juegoBantumi.deserializa(serializedGame);
         Snackbar.make(findViewById(android.R.id.content),
                 getString(R.string.textMatchRecovered),
                 Snackbar.LENGTH_LONG).show();
@@ -326,7 +337,6 @@ public class MainActivity extends AppCompatActivity {
         );
         resultadoRepositorio.insert(r);
 
-        // terminar
         new FinalAlertDialog(texto).show(getSupportFragmentManager(), "ALERT_DIALOG");
     }
 
